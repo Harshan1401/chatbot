@@ -1,0 +1,42 @@
+import random
+import time
+
+# Predefined responses
+responses = {
+    "hi": ["Hello!", "Hi there!", "Hey! How can I help you?"],
+    "how are you": ["I'm just a program, but I'm doing great!", "All systems operational!", "Feeling chatty!"],
+    "your name": ["I'm PyBot, your friendly console assistant.", "They call me PyBot!", "Just PyBot, at your service."],
+    "bye": ["Goodbye!", "See you later!", "Bye! Have a great day!"],
+}
+
+# Fallback responses if no keyword matches
+fallback_responses = [
+    "Hmm, I’m not sure I understand. Could you rephrase?",
+    "Interesting! Tell me more.",
+    "Sorry, I don’t know about that yet.",
+    "I’m learning! Can you explain what you mean?"
+]
+
+def chatbot_response(user_input):
+    user_input = user_input.lower().strip()
+    
+    for key in responses:
+        if key in user_input:
+            return random.choice(responses[key])
+    
+    return random.choice(fallback_responses)
+
+def main():
+    print("🤖 PyBot: Hello! I'm your chatbot. Type 'bye' to exit.")
+    
+    while True:
+        user_input = input("You: ")
+        if user_input.lower() == "bye":
+            print("🤖 PyBot:", random.choice(responses["bye"]))
+            break
+        time.sleep(0.5)
+        print("🤖 PyBot:", chatbot_response(user_input))
+
+if __name__ == "__main__":
+    main()
+
